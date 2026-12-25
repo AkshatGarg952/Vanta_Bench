@@ -1,0 +1,9 @@
+# Direct project and development dependencies, pinned to the versions exercised here.
+# The transitive MCP SDK dependency graph is resolved by pip from package metadata.
+setuptools==65.5.0
+mcp==1.30.0
+pydantic==2.13.4
+pytest==8.3.3
+pytest-asyncio==0.24.0
+httpx==0.27.2
+streamlit==1.69.0

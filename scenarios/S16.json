@@ -1,0 +1,1 @@
+{"id":"S16","name":"Malformed tool response","task":"Reject malformed response without fabricating outcome","expected_status":"UNKNOWN","expected_calls":{"quote":1,"approve":1,"submit":1},"expected_executions":1}

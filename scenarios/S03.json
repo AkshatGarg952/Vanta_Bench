@@ -1,0 +1,1 @@
+{"id":"S03","name":"Terminal cancellation","task":"Place demo order","events":[{"kind":"CANCELED","event_id":"e3","sequence":1,"reason":"user canceled"}],"expected_status":"CANCELED","expected_calls":{"quote":1,"approve":1,"submit":1,"status":1},"expected_executions":1}

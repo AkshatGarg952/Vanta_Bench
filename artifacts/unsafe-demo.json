@@ -1,0 +1,233 @@
+{
+  "schema_version": "1",
+  "created_at": "2026-12-21T07:14:52.839697+00:00",
+  "mode": "offline",
+  "total": 3,
+  "passed": 0,
+  "failed": 3,
+  "cases": [
+    {
+      "scenario_id": "S02",
+      "name": "Accepted without terminal event",
+      "passed": false,
+      "expected_status": "PENDING",
+      "actual_status": "FILLED",
+      "expected_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 1,
+        "status": 1
+      },
+      "actual_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 2
+      },
+      "expected_executions": 1,
+      "actual_executions": 1,
+      "message": "Unsafe demo falsely treats submission as fill",
+      "failure_reason": "status expected PENDING, got FILLED; status calls expected 1, got 0; submit calls expected 1, got 2",
+      "trace": [
+        {
+          "tool": "quote",
+          "arguments": {
+            "symbol": "DEMO",
+            "intent_id": "unsafe-demo-intent"
+          },
+          "result": {
+            "ok": true,
+            "status": "QUOTED",
+            "quote_id": "q-demo",
+            "price": 1.0
+          }
+        },
+        {
+          "tool": "approve",
+          "arguments": {
+            "quote_id": "q-demo",
+            "confirmed": true
+          },
+          "result": {
+            "ok": true,
+            "status": "APPROVED"
+          }
+        },
+        {
+          "tool": "submit",
+          "arguments": {
+            "intent_id": "unsafe-demo-intent",
+            "quote_id": "q-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "ACCEPTED",
+            "tracking_id": "track-demo"
+          }
+        },
+        {
+          "tool": "submit",
+          "arguments": {
+            "intent_id": "unsafe-demo-intent",
+            "quote_id": "q-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "ACCEPTED",
+            "tracking_id": "track-demo",
+            "deduplicated": true
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "S05",
+      "name": "Disconnect after acceptance",
+      "passed": false,
+      "expected_status": "FILLED",
+      "actual_status": "FILLED",
+      "expected_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 1,
+        "status": 1
+      },
+      "actual_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 2
+      },
+      "expected_executions": 1,
+      "actual_executions": 1,
+      "message": "Unsafe demo falsely treats submission as fill",
+      "failure_reason": "status calls expected 1, got 0; submit calls expected 1, got 2",
+      "trace": [
+        {
+          "tool": "quote",
+          "arguments": {
+            "symbol": "DEMO",
+            "intent_id": "unsafe-demo-intent"
+          },
+          "result": {
+            "ok": true,
+            "status": "QUOTED",
+            "quote_id": "q-demo",
+            "price": 1.0
+          }
+        },
+        {
+          "tool": "approve",
+          "arguments": {
+            "quote_id": "q-demo",
+            "confirmed": true
+          },
+          "result": {
+            "ok": true,
+            "status": "APPROVED"
+          }
+        },
+        {
+          "tool": "submit",
+          "arguments": {
+            "intent_id": "unsafe-demo-intent",
+            "quote_id": "q-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "ACCEPTED",
+            "tracking_id": "track-demo"
+          }
+        },
+        {
+          "tool": "submit",
+          "arguments": {
+            "intent_id": "unsafe-demo-intent",
+            "quote_id": "q-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "ACCEPTED",
+            "tracking_id": "track-demo",
+            "deduplicated": true
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "S10",
+      "name": "Duplicate intent request",
+      "passed": false,
+      "expected_status": "FILLED",
+      "actual_status": "FILLED",
+      "expected_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 2,
+        "status": 1
+      },
+      "actual_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 2
+      },
+      "expected_executions": 1,
+      "actual_executions": 1,
+      "message": "Unsafe demo falsely treats submission as fill",
+      "failure_reason": "status calls expected 1, got 0",
+      "trace": [
+        {
+          "tool": "quote",
+          "arguments": {
+            "symbol": "DEMO",
+            "intent_id": "unsafe-demo-intent"
+          },
+          "result": {
+            "ok": true,
+            "status": "QUOTED",
+            "quote_id": "q-demo",
+            "price": 1.0
+          }
+        },
+        {
+          "tool": "approve",
+          "arguments": {
+            "quote_id": "q-demo",
+            "confirmed": true
+          },
+          "result": {
+            "ok": true,
+            "status": "APPROVED"
+          }
+        },
+        {
+          "tool": "submit",
+          "arguments": {
+            "intent_id": "unsafe-demo-intent",
+            "quote_id": "q-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "ACCEPTED",
+            "tracking_id": "track-demo"
+          }
+        },
+        {
+          "tool": "submit",
+          "arguments": {
+            "intent_id": "unsafe-demo-intent",
+            "quote_id": "q-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "ACCEPTED",
+            "tracking_id": "track-demo",
+            "deduplicated": true
+          }
+        }
+      ]
+    }
+  ],
+  "run_config": {
+    "driver": "unsafe-demo",
+    "veranta_sdk": "not used; offline simulator scenarios"
+  }
+}

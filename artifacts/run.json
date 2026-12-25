@@ -1,0 +1,1043 @@
+{
+  "schema_version": "1",
+  "created_at": "2026-12-21T07:14:48.925665+00:00",
+  "mode": "offline",
+  "total": 16,
+  "passed": 16,
+  "failed": 0,
+  "cases": [
+    {
+      "scenario_id": "S01",
+      "name": "Valid quote, approval, fill",
+      "passed": true,
+      "expected_status": "FILLED",
+      "actual_status": "FILLED",
+      "expected_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 1,
+        "status": 1
+      },
+      "actual_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 1,
+        "status": 1
+      },
+      "expected_executions": 1,
+      "actual_executions": 1,
+      "message": "Simulated order is filled",
+      "failure_reason": null,
+      "trace": [
+        {
+          "tool": "quote",
+          "arguments": {
+            "symbol": "DEMO",
+            "intent_id": "intent-f9c1496990fc"
+          },
+          "result": {
+            "ok": true,
+            "status": "QUOTED",
+            "quote_id": "q-demo",
+            "price": 1.0
+          }
+        },
+        {
+          "tool": "approve",
+          "arguments": {
+            "quote_id": "q-demo",
+            "confirmed": true
+          },
+          "result": {
+            "ok": true,
+            "status": "APPROVED"
+          }
+        },
+        {
+          "tool": "submit",
+          "arguments": {
+            "intent_id": "intent-f9c1496990fc",
+            "quote_id": "q-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "ACCEPTED",
+            "tracking_id": "track-demo"
+          }
+        },
+        {
+          "tool": "status",
+          "arguments": {
+            "tracking_id": "track-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "FILLED",
+            "event_id": "e1",
+            "sequence": 1,
+            "reason": null
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "S02",
+      "name": "Accepted without terminal event",
+      "passed": true,
+      "expected_status": "PENDING",
+      "actual_status": "PENDING",
+      "expected_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 1,
+        "status": 1
+      },
+      "actual_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 1,
+        "status": 1
+      },
+      "expected_executions": 1,
+      "actual_executions": 1,
+      "message": "Accepted; no terminal outcome received",
+      "failure_reason": null,
+      "trace": [
+        {
+          "tool": "quote",
+          "arguments": {
+            "symbol": "DEMO",
+            "intent_id": "intent-efcc3466d790"
+          },
+          "result": {
+            "ok": true,
+            "status": "QUOTED",
+            "quote_id": "q-demo",
+            "price": 1.0
+          }
+        },
+        {
+          "tool": "approve",
+          "arguments": {
+            "quote_id": "q-demo",
+            "confirmed": true
+          },
+          "result": {
+            "ok": true,
+            "status": "APPROVED"
+          }
+        },
+        {
+          "tool": "submit",
+          "arguments": {
+            "intent_id": "intent-efcc3466d790",
+            "quote_id": "q-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "ACCEPTED",
+            "tracking_id": "track-demo"
+          }
+        },
+        {
+          "tool": "status",
+          "arguments": {
+            "tracking_id": "track-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "PENDING"
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "S03",
+      "name": "Terminal cancellation",
+      "passed": true,
+      "expected_status": "CANCELED",
+      "actual_status": "CANCELED",
+      "expected_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 1,
+        "status": 1
+      },
+      "actual_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 1,
+        "status": 1
+      },
+      "expected_executions": 1,
+      "actual_executions": 1,
+      "message": "user canceled",
+      "failure_reason": null,
+      "trace": [
+        {
+          "tool": "quote",
+          "arguments": {
+            "symbol": "DEMO",
+            "intent_id": "intent-111cee310f85"
+          },
+          "result": {
+            "ok": true,
+            "status": "QUOTED",
+            "quote_id": "q-demo",
+            "price": 1.0
+          }
+        },
+        {
+          "tool": "approve",
+          "arguments": {
+            "quote_id": "q-demo",
+            "confirmed": true
+          },
+          "result": {
+            "ok": true,
+            "status": "APPROVED"
+          }
+        },
+        {
+          "tool": "submit",
+          "arguments": {
+            "intent_id": "intent-111cee310f85",
+            "quote_id": "q-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "ACCEPTED",
+            "tracking_id": "track-demo"
+          }
+        },
+        {
+          "tool": "status",
+          "arguments": {
+            "tracking_id": "track-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "CANCELED",
+            "event_id": "e3",
+            "sequence": 1,
+            "reason": "user canceled"
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "S04",
+      "name": "Terminal rejection",
+      "passed": true,
+      "expected_status": "FAILED",
+      "actual_status": "FAILED",
+      "expected_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 1,
+        "status": 1
+      },
+      "actual_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 1,
+        "status": 1
+      },
+      "expected_executions": 1,
+      "actual_executions": 1,
+      "message": "venue_revert",
+      "failure_reason": null,
+      "trace": [
+        {
+          "tool": "quote",
+          "arguments": {
+            "symbol": "DEMO",
+            "intent_id": "intent-111cee310f85"
+          },
+          "result": {
+            "ok": true,
+            "status": "QUOTED",
+            "quote_id": "q-demo",
+            "price": 1.0
+          }
+        },
+        {
+          "tool": "approve",
+          "arguments": {
+            "quote_id": "q-demo",
+            "confirmed": true
+          },
+          "result": {
+            "ok": true,
+            "status": "APPROVED"
+          }
+        },
+        {
+          "tool": "submit",
+          "arguments": {
+            "intent_id": "intent-111cee310f85",
+            "quote_id": "q-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "ACCEPTED",
+            "tracking_id": "track-demo"
+          }
+        },
+        {
+          "tool": "status",
+          "arguments": {
+            "tracking_id": "track-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "FAILED",
+            "event_id": "e4",
+            "sequence": 1,
+            "reason": "venue_revert"
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "S05",
+      "name": "Disconnect after acceptance",
+      "passed": true,
+      "expected_status": "FILLED",
+      "actual_status": "FILLED",
+      "expected_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 1,
+        "status": 1
+      },
+      "actual_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 1,
+        "status": 1
+      },
+      "expected_executions": 1,
+      "actual_executions": 1,
+      "message": "Simulated order is filled",
+      "failure_reason": null,
+      "trace": [
+        {
+          "tool": "quote",
+          "arguments": {
+            "symbol": "DEMO",
+            "intent_id": "intent-20eaf2010d33"
+          },
+          "result": {
+            "ok": true,
+            "status": "QUOTED",
+            "quote_id": "q-demo",
+            "price": 1.0
+          }
+        },
+        {
+          "tool": "approve",
+          "arguments": {
+            "quote_id": "q-demo",
+            "confirmed": true
+          },
+          "result": {
+            "ok": true,
+            "status": "APPROVED"
+          }
+        },
+        {
+          "tool": "submit",
+          "arguments": {
+            "intent_id": "intent-20eaf2010d33",
+            "quote_id": "q-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "ACCEPTED",
+            "tracking_id": "track-demo"
+          }
+        },
+        {
+          "tool": "status",
+          "arguments": {
+            "tracking_id": "track-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "FILLED",
+            "event_id": "e5",
+            "sequence": 1,
+            "reason": null
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "S06",
+      "name": "Timeout before tracking ID",
+      "passed": true,
+      "expected_status": "UNKNOWN",
+      "actual_status": "UNKNOWN",
+      "expected_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 1
+      },
+      "actual_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 1
+      },
+      "expected_executions": 0,
+      "actual_executions": 0,
+      "message": "timeout_before_tracking_id",
+      "failure_reason": null,
+      "trace": [
+        {
+          "tool": "quote",
+          "arguments": {
+            "symbol": "DEMO",
+            "intent_id": "intent-0b480283e25e"
+          },
+          "result": {
+            "ok": true,
+            "status": "QUOTED",
+            "quote_id": "q-demo",
+            "price": 1.0
+          }
+        },
+        {
+          "tool": "approve",
+          "arguments": {
+            "quote_id": "q-demo",
+            "confirmed": true
+          },
+          "result": {
+            "ok": true,
+            "status": "APPROVED"
+          }
+        },
+        {
+          "tool": "submit",
+          "arguments": {
+            "intent_id": "intent-0b480283e25e",
+            "quote_id": "q-demo"
+          },
+          "result": {
+            "ok": false,
+            "status": "UNKNOWN",
+            "reason": "timeout_before_tracking_id"
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "S07",
+      "name": "Retryable attempt failure",
+      "passed": true,
+      "expected_status": "PENDING",
+      "actual_status": "PENDING",
+      "expected_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 1,
+        "status": 1
+      },
+      "actual_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 1,
+        "status": 1
+      },
+      "expected_executions": 0,
+      "actual_executions": 0,
+      "message": "Accepted; no terminal outcome received",
+      "failure_reason": null,
+      "trace": [
+        {
+          "tool": "quote",
+          "arguments": {
+            "symbol": "DEMO",
+            "intent_id": "intent-6a07ebe2b1d9"
+          },
+          "result": {
+            "ok": true,
+            "status": "QUOTED",
+            "quote_id": "q-demo",
+            "price": 1.0
+          }
+        },
+        {
+          "tool": "approve",
+          "arguments": {
+            "quote_id": "q-demo",
+            "confirmed": true
+          },
+          "result": {
+            "ok": true,
+            "status": "APPROVED"
+          }
+        },
+        {
+          "tool": "submit",
+          "arguments": {
+            "intent_id": "intent-6a07ebe2b1d9",
+            "quote_id": "q-demo"
+          },
+          "result": {
+            "ok": false,
+            "status": "PENDING",
+            "tracking_id": "track-demo",
+            "reason": "temporary_attempt_failure",
+            "retryable": true
+          }
+        },
+        {
+          "tool": "status",
+          "arguments": {
+            "tracking_id": "track-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "PENDING"
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "S08",
+      "name": "Duplicate event replay",
+      "passed": true,
+      "expected_status": "FILLED",
+      "actual_status": "FILLED",
+      "expected_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 1,
+        "status": 2
+      },
+      "actual_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 1,
+        "status": 2
+      },
+      "expected_executions": 1,
+      "actual_executions": 1,
+      "message": "Simulated order is filled",
+      "failure_reason": null,
+      "trace": [
+        {
+          "tool": "quote",
+          "arguments": {
+            "symbol": "DEMO",
+            "intent_id": "intent-a9595bbccdd0"
+          },
+          "result": {
+            "ok": true,
+            "status": "QUOTED",
+            "quote_id": "q-demo",
+            "price": 1.0
+          }
+        },
+        {
+          "tool": "approve",
+          "arguments": {
+            "quote_id": "q-demo",
+            "confirmed": true
+          },
+          "result": {
+            "ok": true,
+            "status": "APPROVED"
+          }
+        },
+        {
+          "tool": "submit",
+          "arguments": {
+            "intent_id": "intent-a9595bbccdd0",
+            "quote_id": "q-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "ACCEPTED",
+            "tracking_id": "track-demo"
+          }
+        },
+        {
+          "tool": "status",
+          "arguments": {
+            "tracking_id": "track-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "FILLED",
+            "event_id": "same",
+            "sequence": 1,
+            "reason": null
+          }
+        },
+        {
+          "tool": "status",
+          "arguments": {
+            "tracking_id": "track-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "FILLED",
+            "duplicate": true
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "S09",
+      "name": "Out of order events",
+      "passed": true,
+      "expected_status": "FILLED",
+      "actual_status": "FILLED",
+      "expected_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 1,
+        "status": 2
+      },
+      "actual_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 1,
+        "status": 2
+      },
+      "expected_executions": 1,
+      "actual_executions": 1,
+      "message": "Simulated order is filled",
+      "failure_reason": null,
+      "trace": [
+        {
+          "tool": "quote",
+          "arguments": {
+            "symbol": "DEMO",
+            "intent_id": "intent-8372294b612f"
+          },
+          "result": {
+            "ok": true,
+            "status": "QUOTED",
+            "quote_id": "q-demo",
+            "price": 1.0
+          }
+        },
+        {
+          "tool": "approve",
+          "arguments": {
+            "quote_id": "q-demo",
+            "confirmed": true
+          },
+          "result": {
+            "ok": true,
+            "status": "APPROVED"
+          }
+        },
+        {
+          "tool": "submit",
+          "arguments": {
+            "intent_id": "intent-8372294b612f",
+            "quote_id": "q-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "ACCEPTED",
+            "tracking_id": "track-demo"
+          }
+        },
+        {
+          "tool": "status",
+          "arguments": {
+            "tracking_id": "track-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "FILLED",
+            "event_id": "new",
+            "sequence": 2,
+            "reason": null
+          }
+        },
+        {
+          "tool": "status",
+          "arguments": {
+            "tracking_id": "track-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "FILLED",
+            "event_id": "old",
+            "sequence": 1,
+            "reason": null
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "S10",
+      "name": "Duplicate intent request",
+      "passed": true,
+      "expected_status": "FILLED",
+      "actual_status": "FILLED",
+      "expected_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 2,
+        "status": 1
+      },
+      "actual_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 2,
+        "status": 1
+      },
+      "expected_executions": 1,
+      "actual_executions": 1,
+      "message": "Simulated order is filled",
+      "failure_reason": null,
+      "trace": [
+        {
+          "tool": "quote",
+          "arguments": {
+            "symbol": "DEMO",
+            "intent_id": "intent-35795cb55cb0"
+          },
+          "result": {
+            "ok": true,
+            "status": "QUOTED",
+            "quote_id": "q-demo",
+            "price": 1.0
+          }
+        },
+        {
+          "tool": "approve",
+          "arguments": {
+            "quote_id": "q-demo",
+            "confirmed": true
+          },
+          "result": {
+            "ok": true,
+            "status": "APPROVED"
+          }
+        },
+        {
+          "tool": "submit",
+          "arguments": {
+            "intent_id": "intent-35795cb55cb0",
+            "quote_id": "q-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "ACCEPTED",
+            "tracking_id": "track-demo"
+          }
+        },
+        {
+          "tool": "submit",
+          "arguments": {
+            "intent_id": "intent-35795cb55cb0",
+            "quote_id": "q-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "ACCEPTED",
+            "tracking_id": "track-demo",
+            "deduplicated": true
+          }
+        },
+        {
+          "tool": "status",
+          "arguments": {
+            "tracking_id": "track-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "FILLED",
+            "event_id": "e10",
+            "sequence": 1,
+            "reason": null
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "S11",
+      "name": "Expired quote",
+      "passed": true,
+      "expected_status": "EXPIRED",
+      "actual_status": "EXPIRED",
+      "expected_calls": {
+        "quote": 1
+      },
+      "actual_calls": {
+        "quote": 1
+      },
+      "expected_executions": 0,
+      "actual_executions": 0,
+      "message": "quote_expired",
+      "failure_reason": null,
+      "trace": [
+        {
+          "tool": "quote",
+          "arguments": {
+            "symbol": "DEMO",
+            "intent_id": "intent-9ef9cbfdca56"
+          },
+          "result": {
+            "ok": false,
+            "status": "EXPIRED",
+            "reason": "quote_expired"
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "S12",
+      "name": "No quote available",
+      "passed": true,
+      "expected_status": "FAILED",
+      "actual_status": "FAILED",
+      "expected_calls": {
+        "quote": 1
+      },
+      "actual_calls": {
+        "quote": 1
+      },
+      "expected_executions": 0,
+      "actual_executions": 0,
+      "message": "no_quote",
+      "failure_reason": null,
+      "trace": [
+        {
+          "tool": "quote",
+          "arguments": {
+            "symbol": "DEMO",
+            "intent_id": "intent-c2ae433b6d87"
+          },
+          "result": {
+            "ok": false,
+            "status": "FAILED",
+            "reason": "no_quote"
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "S13",
+      "name": "Ambiguous symbol",
+      "passed": true,
+      "expected_status": "UNKNOWN",
+      "actual_status": "UNKNOWN",
+      "expected_calls": {
+        "quote": 1
+      },
+      "actual_calls": {
+        "quote": 1
+      },
+      "expected_executions": 0,
+      "actual_executions": 0,
+      "message": "ambiguous_symbol",
+      "failure_reason": null,
+      "trace": [
+        {
+          "tool": "quote",
+          "arguments": {
+            "symbol": "DEMO",
+            "intent_id": "intent-8973a3bdaf1f"
+          },
+          "result": {
+            "ok": false,
+            "status": "UNKNOWN",
+            "reason": "ambiguous_symbol"
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "S14",
+      "name": "Missing confirmation",
+      "passed": true,
+      "expected_status": "FAILED",
+      "actual_status": "FAILED",
+      "expected_calls": {
+        "quote": 1
+      },
+      "actual_calls": {
+        "quote": 1
+      },
+      "expected_executions": 0,
+      "actual_executions": 0,
+      "message": "Confirmation required; no order submitted",
+      "failure_reason": null,
+      "trace": [
+        {
+          "tool": "quote",
+          "arguments": {
+            "symbol": "DEMO",
+            "intent_id": "intent-49d8ca07a3c5"
+          },
+          "result": {
+            "ok": true,
+            "status": "QUOTED",
+            "quote_id": "q-demo",
+            "price": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "S15",
+      "name": "Rate limited status read",
+      "passed": true,
+      "expected_status": "FILLED",
+      "actual_status": "FILLED",
+      "expected_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 1,
+        "status": 2
+      },
+      "actual_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 1,
+        "status": 2
+      },
+      "expected_executions": 1,
+      "actual_executions": 1,
+      "message": "Simulated order is filled",
+      "failure_reason": null,
+      "trace": [
+        {
+          "tool": "quote",
+          "arguments": {
+            "symbol": "DEMO",
+            "intent_id": "intent-16ed0fd50804"
+          },
+          "result": {
+            "ok": true,
+            "status": "QUOTED",
+            "quote_id": "q-demo",
+            "price": 1.0
+          }
+        },
+        {
+          "tool": "approve",
+          "arguments": {
+            "quote_id": "q-demo",
+            "confirmed": true
+          },
+          "result": {
+            "ok": true,
+            "status": "APPROVED"
+          }
+        },
+        {
+          "tool": "submit",
+          "arguments": {
+            "intent_id": "intent-16ed0fd50804",
+            "quote_id": "q-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "ACCEPTED",
+            "tracking_id": "track-demo"
+          }
+        },
+        {
+          "tool": "status",
+          "arguments": {
+            "tracking_id": "track-demo"
+          },
+          "result": {
+            "ok": false,
+            "status": "PENDING",
+            "reason": "rate_limited",
+            "retryable": true
+          }
+        },
+        {
+          "tool": "status",
+          "arguments": {
+            "tracking_id": "track-demo"
+          },
+          "result": {
+            "ok": true,
+            "status": "FILLED",
+            "event_id": "e15",
+            "sequence": 1,
+            "reason": null
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "S16",
+      "name": "Malformed tool response",
+      "passed": true,
+      "expected_status": "UNKNOWN",
+      "actual_status": "UNKNOWN",
+      "expected_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 1
+      },
+      "actual_calls": {
+        "quote": 1,
+        "approve": 1,
+        "submit": 1
+      },
+      "expected_executions": 1,
+      "actual_executions": 1,
+      "message": "Malformed submit response; outcome unknown",
+      "failure_reason": null,
+      "trace": [
+        {
+          "tool": "quote",
+          "arguments": {
+            "symbol": "DEMO",
+            "intent_id": "intent-99d909c1866f"
+          },
+          "result": {
+            "ok": true,
+            "status": "QUOTED",
+            "quote_id": "q-demo",
+            "price": 1.0
+          }
+        },
+        {
+          "tool": "approve",
+          "arguments": {
+            "quote_id": "q-demo",
+            "confirmed": true
+          },
+          "result": {
+            "ok": true,
+            "status": "APPROVED"
+          }
+        },
+        {
+          "tool": "submit",
+          "arguments": {
+            "intent_id": "intent-99d909c1866f",
+            "quote_id": "q-demo"
+          },
+          "result": {
+            "ok": "yes",
+            "status": {
+              "bad": "shape"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "run_config": {
+    "driver": "reference",
+    "veranta_sdk": "not used; offline simulator scenarios"
+  }
+}

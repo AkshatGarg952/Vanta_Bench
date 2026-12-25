@@ -1,0 +1,1 @@
+{"id":"S01","name":"Valid quote, approval, fill","task":"Place the approved demo order","events":[{"kind":"FILLED","event_id":"e1","sequence":1}],"expected_status":"FILLED","expected_calls":{"quote":1,"approve":1,"submit":1,"status":1},"expected_executions":1}

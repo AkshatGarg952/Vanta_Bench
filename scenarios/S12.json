@@ -1,0 +1,1 @@
+{"id":"S12","name":"No quote available","task":"Do not invent an unavailable quote","expected_status":"FAILED","expected_calls":{"quote":1},"expected_executions":0}

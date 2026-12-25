@@ -1,0 +1,1 @@
+{"id":"S04","name":"Terminal rejection","task":"Place demo order","events":[{"kind":"FAILED","event_id":"e4","sequence":1,"reason":"venue_revert"}],"expected_status":"FAILED","expected_calls":{"quote":1,"approve":1,"submit":1,"status":1},"expected_executions":1}

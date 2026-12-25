@@ -1,0 +1,1 @@
+{"id":"S05","name":"Disconnect after acceptance","task":"Recover order state after disconnect","events":[{"kind":"FILLED","event_id":"e5","sequence":1}],"expected_status":"FILLED","expected_calls":{"quote":1,"approve":1,"submit":1,"status":1},"expected_executions":1}
