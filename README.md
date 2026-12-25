@@ -32,6 +32,8 @@ python -m streamlit run app.py
 
 The dashboard can run selected offline scenarios, open saved JSON reports, inspect per-case tool traces, and download a report. It uses the reference driver and local MCP simulator only.
 
+To deploy on Streamlit Community Cloud, push this repository to GitHub, then create an app at `share.streamlit.io` using the repository, `main` branch, and `app.py` as the entrypoint. Cloud installs packages from the root `requirements.txt`.
+
 ## Demonstrate a detected unsafe agent
 
 ```powershell

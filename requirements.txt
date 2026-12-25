@@ -1,0 +1,4 @@
+streamlit==1.69.0
+pandas==3.0.3
+mcp==1.30.0
+pydantic==2.13.4
